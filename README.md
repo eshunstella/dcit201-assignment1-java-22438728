@@ -37,3 +37,39 @@ Transactions: 1
 Question 1
 There is no setBalance() because the balance should only change through deposits, withdrawals and transfers, which check the rules. There is no getPin() because no outside code needs to read the PIN; the class checks it itself. If balance were public, any code could write wallet.balance = 1000000; or make it negative, skipping the PIN, the daily limit and the transaction count.
 I used Claude (an AI tool) for a README template, the Q1 test program, and a draft of the Q1 written answer.
+
+## Q2: Inheritance
+
+### How to run
+    cd q2-inheritance
+    javac *.java
+    java VehicleTest
+
+### Output
+```
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Fare for 20 km: GHS 21.00
+Reg: GT-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 45.60
+Reg: AS-2468-24 | Capacity: 50 | Company: STC
+Fare for 20 km: GHS 60.00
+Reg: GE-1357-24 | Capacity: 30 | Company: VIP | Wi-Fi: Yes
+Fare for 20 km: GHS 105.00
+```
+
+### In your README
+Class hierarchy:
+
+```
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+
+
+getRegistrationNumber() is declared final in Vehicle, which means
+subclasses can inherit and call it but cannot override it, so the
+compiler rejects the method in Taxi.
